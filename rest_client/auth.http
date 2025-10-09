@@ -1,0 +1,41 @@
+# Cadastro de usuário
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+    "username": "teste",
+    "email": "usuario@teste.com",
+    "password": "Senha123!"
+}
+
+###
+
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+    "username": "dannyrooh",
+    "email": "usuario@teste.com",
+    "password": "Senha123!"
+}
+
+
+###
+
+POST http://localhost:3000/auth/confirm
+Content-Type: application/json
+
+{
+    "email": "usuario@teste.com",
+    "code": "123456"
+}
+
+###
+
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email": "usuario@teste.com",
+    "password": "Senha123!"
+}

@@ -21,17 +21,19 @@ provider "aws" {
 
 module "lambda" {
   source        = "./modules/lambda"
-  function_name = "cognito-pre-auth-${var.project_name}"
+  project_name  = var.project_name
+  function_name = "${var.project_name}-pre-auth"
 }
 
 module "cognito" {
-  source          = "./modules/cognito"
-  region          = var.region
-  project_name    = var.project_name
-  lambda_pre_auth = module.lambda.lambda_arn
+  source              = "./modules/cognito"
+  region              = var.region
+  project_name        = var.project_name
+  lambda_pre_auth     = module.lambda.lambda_pre_auth_arn
+  lambda_pre_sign_up  = module.lambda.lambda_pre_sign_up_arn
 }
 
 output "user_pool_id" { value = module.cognito.user_pool_id }
 output "client_id"   { value = module.cognito.client_id }
 output "domain"      { value = module.cognito.domain }
-output "lambda_arn"  { value = module.lambda.lambda_arn }
+#output "lambda_arn"  { value = module.lambda.lambda_arn }

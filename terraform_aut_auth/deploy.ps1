@@ -7,19 +7,38 @@
 
 Write-Host "🚀 Iniciando build e deploy Terraform Cognito [aut_auth]..." -ForegroundColor Cyan
 
-$lambdaPath = "modules/lambda/pre_auth"
-$lambdaZip  = "modules/lambda/pre_auth.zip"
+$lambdaName = "pre_auth"
+$lambdaPath = "modules/lambda/$lambdaName"
+$lambdaZip  = "modules/lambda/$lambdaName.zip"
 $envFile    = ".env"
 
-# Empacotar Lambda
-Write-Host "`n📦 Empacotando código da Lambda..." -ForegroundColor Yellow
+# Empacotar Lambda pre_aut
+Write-Host "`n📦 Empacotando código da Lambda $lambdaName..." -ForegroundColor Yellow
 Push-Location $lambdaPath
-if (Test-Path "../pre_auth.zip") { Remove-Item "../pre_auth.zip" -Force }
-Compress-Archive -Path ./* -DestinationPath ../pre_auth.zip -Force
+if (Test-Path "../$lambdaName.zip") { Remove-Item "../$lambdaName.zip" -Force }
+Compress-Archive -Path ./* -DestinationPath ../$lambdaName.zip -Force
 Pop-Location
 
-if (!(Test-Path $lambdaZip)) { Write-Host "❌ Erro ao empacotar Lambda!" -ForegroundColor Red; exit 1 }
-Write-Host "✅ Lambda empacotada com sucesso em $lambdaZip" -ForegroundColor Green
+if (!(Test-Path $lambdaZip)) { Write-Host "❌ Erro ao empacotar Lambda! $lambdaName" -ForegroundColor Red; exit 1 }
+Write-Host "✅ Lambda $lambdaPath empacotada com sucesso em $lambdaZip" -ForegroundColor Green
+
+# Empacotar Lambda pre_sign_up
+$lambdaName = "pre_sign_up"
+$lambdaPath = "modules/lambda/$lambdaName"
+$lambdaZip  = "modules/lambda/$lambdaName.zip"
+
+Write-Host "`n📦 Empacotando código da Lambda $lambdaName..." -ForegroundColor Yellow
+Push-Location $lambdaPath
+if (Test-Path "../$lambdaName.zip") { Remove-Item "../$lambdaName.zip" -Force }
+
+# Instala dependências apenas locais (sem dev)
+npm install --omit=dev | Out-Null
+
+Compress-Archive -Path ./* -DestinationPath ../$lambdaName.zip -Force
+Pop-Location
+
+if (!(Test-Path $lambdaZip)) { Write-Host "❌ Erro ao empacotar Lambda! $lambdaName" -ForegroundColor Red; exit 1 }
+Write-Host "✅ Lambda $lambdaPath empacotada com sucesso em $lambdaZip" -ForegroundColor Green
 
 # Terraform
 Write-Host "`n🧱 Executando Terraform..." -ForegroundColor Yellow

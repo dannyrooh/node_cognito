@@ -26,7 +26,7 @@ POST http://localhost:3000/auth/confirm
 Content-Type: application/json
 
 {
-    "email": "usuario@teste.com",
+    "username": "usuario@teste.com",
     "code": "123456"
 }
 
@@ -39,3 +39,19 @@ Content-Type: application/json
     "email": "usuario@teste.com",
     "password": "Senha123!"
 }
+
+
+###
+
+GET http://localhost:3000/auth/username/teste
+
+###
+
+GET http://localhost:3000/auth/email/usuario@teste.com
+
+
+###
+
+GET http://localhost:3000/auth/id/a48804c8-a0f1-704b-629d-3c265a8976ca
+
+
